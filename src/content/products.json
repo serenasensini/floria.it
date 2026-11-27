@@ -1,14 +1,287 @@
 [
-  {"id":"p01","slug":"borsa-iris","title":"Borsa Iris","category":"borse","shortDescription":"Una silhouette morbida, pensata per accompagnare le giornate.","description":"Iris immagina una borsa capiente dalle linee essenziali, ispirata ai petali che si aprono alla luce. Un esempio di creazione da personalizzare con i dettagli e le fotografie definitive.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","variants":["Colori da definire"],"images":[{"src":"borsa","alt":"Illustrazione segnaposto per la borsa Iris"}],"featured":true,"publishedAt":"2026-01-12"},
-  {"id":"p02","slug":"borsa-camelia","title":"Borsa Camelia","category":"borse","shortDescription":"Un piccolo volume da portare con sé, dal mattino alla sera.","description":"Una borsa dalle proporzioni raccolte, immaginata come un piccolo omaggio alla camelia. Modello e dettagli sono esempi da confermare.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"borsa","alt":"Illustrazione segnaposto per la borsa Camelia"}],"featured":true,"publishedAt":"2026-01-20"},
-  {"id":"p03","slug":"borsello-seme","title":"Borsello Seme","category":"borselli","shortDescription":"Per custodire le piccole cose, con naturale semplicità.","description":"Un borsello essenziale per raccogliere ciò che si desidera tenere vicino. Un esempio da sostituire con una creazione reale.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"borsello","alt":"Illustrazione segnaposto per il borsello Seme"}],"featured":true,"publishedAt":"2026-02-02"},
-  {"id":"p04","slug":"borsello-petalo","title":"Borsello Petalo","category":"borselli","shortDescription":"Una forma leggera per i dettagli di ogni giorno.","description":"Un piccolo accessorio ispirato alla delicatezza di un petalo. Modello e caratteristiche sono dimostrativi.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"borsello","alt":"Illustrazione segnaposto per il borsello Petalo"}],"featured":false,"publishedAt":"2026-02-05"},
-  {"id":"p05","slug":"guanti-foglia","title":"Guanti Foglia","category":"guanti","shortDescription":"Un gesto quotidiano, ispirato alle forme del giardino.","description":"Un paio di guanti immaginati per portare con sé un frammento di giardino. Scheda dimostrativa da aggiornare.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","variants":["Taglie da definire"],"images":[{"src":"guanti","alt":"Illustrazione segnaposto per i guanti Foglia"}],"featured":true,"publishedAt":"2026-02-10"},
-  {"id":"p06","slug":"guanti-rugiada","title":"Guanti Rugiada","category":"guanti","shortDescription":"Linee semplici e un'ispirazione botanica discreta.","description":"Rugiada è un esempio di guanti dalle linee pulite, da completare con materiali e misure effettivi.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"guanti","alt":"Illustrazione segnaposto per i guanti Rugiada"}],"featured":false,"publishedAt":"2026-02-15"},
-  {"id":"p07","slug":"shopper-orto","title":"Shopper Orto","category":"shopper","shortDescription":"Spazio alle cose belle da raccogliere lungo la strada.","description":"Una shopper capiente ispirata ai gesti semplici di una visita all'orto. Modello e dettagli sono dimostrativi.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"shopper","alt":"Illustrazione segnaposto per la shopper Orto"}],"featured":true,"publishedAt":"2026-03-01"},
-  {"id":"p08","slug":"shopper-serra","title":"Shopper Serra","category":"shopper","shortDescription":"Una compagna pratica per giornate da vivere all'aperto.","description":"Serra è una shopper immaginata per accompagnare le giornate più luminose. Scheda e fotografie sono da aggiornare.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"shopper","alt":"Illustrazione segnaposto per la shopper Serra"}],"featured":false,"publishedAt":"2026-03-05"},
-  {"id":"p09","slug":"giacchetto-linfa","title":"Giacchetto Linfa","category":"giacchetti","shortDescription":"Un capo leggero, tra movimento e ispirazione vegetale.","description":"Un giacchetto dalle linee semplici che immagina il giardino come parte del guardaroba. Dettagli da confermare.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","variants":["Taglie da definire"],"images":[{"src":"giacchetto","alt":"Illustrazione segnaposto per il giacchetto Linfa"}],"featured":true,"publishedAt":"2026-03-10"},
-  {"id":"p10","slug":"giacchetto-ramo","title":"Giacchetto Ramo","category":"giacchetti","shortDescription":"Un segno essenziale da indossare ogni giorno.","description":"Ramo è un esempio di capo ispirato alle linee sottili dei rami. Scheda dimostrativa da completare.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"giacchetto","alt":"Illustrazione segnaposto per il giacchetto Ramo"}],"featured":false,"publishedAt":"2026-03-15"},
-  {"id":"p11","slug":"grembiule-salvia","title":"Grembiule Salvia","category":"grembiuli","shortDescription":"Per le mani che creano, coltivano e si prendono cura.","description":"Un grembiule immaginato per accompagnare gesti creativi, in casa o in giardino. Informazioni da confermare.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"grembiule","alt":"Illustrazione segnaposto per il grembiule Salvia"}],"featured":false,"publishedAt":"2026-04-01"},
-  {"id":"p12","slug":"grembiule-terracotta","title":"Grembiule Terracotta","category":"grembiuli","shortDescription":"Un piccolo rituale da indossare per prendersi il proprio tempo.","description":"Un grembiule ispirato ai colori dei vasi e della terra. Modello e caratteristiche sono puramente dimostrativi.","materials":"Tessuti e finiture da definire","dimensions":"Da definire","care":"Indicazioni da confermare","availability":"Disponibile su richiesta","images":[{"src":"grembiule","alt":"Illustrazione segnaposto per il grembiule Terracotta"}],"featured":false,"publishedAt":"2026-04-05"}
+ {
+  "id": "p01",
+  "slug": "tote",
+  "title": "Tote",
+  "category": "borse",
+  "shortDescription": "Dalla linea Borse e accessori.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Tote in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-30"
+ },
+ {
+  "id": "p02",
+  "slug": "gemma",
+  "title": "Gemma",
+  "category": "borse",
+  "shortDescription": "Dalla linea Borse e accessori.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Gemma in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-29"
+ },
+ {
+  "id": "p03",
+  "slug": "bamboo",
+  "title": "Bamboo",
+  "category": "borse",
+  "shortDescription": "Dalla linea Borse e accessori.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Bamboo in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-28"
+ },
+ {
+  "id": "p04",
+  "slug": "cork",
+  "title": "Cork",
+  "category": "borse",
+  "shortDescription": "Dalla linea Borse e accessori.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Cork in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-27"
+ },
+ {
+  "id": "p05",
+  "slug": "campo",
+  "title": "Campo",
+  "category": "borse",
+  "shortDescription": "La borsa sportiva in tela, con tasche esterne e cinghie robuste.",
+  "description": "La borsa sportiva in tela, con tasche esterne e cinghie robuste. Varianti rossa, blu, grigia e nuove combinazioni a righe.",
+  "availability": "Disponibile su richiesta",
+  "variants": [
+   "Rossa",
+   "Blu",
+   "Grigia",
+   "A righe"
+  ],
+  "price": 60,
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Campo in arrivo"
+   }
+  ],
+  "featured": true,
+  "publishedAt": "2026-06-26"
+ },
+ {
+  "id": "p06",
+  "slug": "sfera",
+  "title": "Sfera",
+  "category": "borse",
+  "shortDescription": "La borsa trasformabile che si apre come un tappetino portaoggetti e si richiude a sacco.",
+  "description": "La borsa trasformabile che si apre completamente come un tappetino portaoggetti e si richiude a sacco.",
+  "availability": "Disponibile su richiesta",
+  "price": 40,
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Sfera in arrivo"
+   }
+  ],
+  "featured": true,
+  "publishedAt": "2026-06-25"
+ },
+ {
+  "id": "p07",
+  "slug": "nomade",
+  "title": "Nomade",
+  "category": "borse",
+  "shortDescription": "La borsa trasformabile in grembiule.",
+  "description": "La borsa trasformabile in grembiule. Pratica, leggera, pensata per il giardino e il tempo libero.",
+  "availability": "Disponibile su richiesta",
+  "price": 25,
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Nomade in arrivo"
+   }
+  ],
+  "featured": true,
+  "publishedAt": "2026-06-24"
+ },
+ {
+  "id": "p08",
+  "slug": "giardinetta",
+  "title": "Giardinetta",
+  "category": "borse",
+  "shortDescription": "Tre grandi tasche esterne e interno in plastica di recupero.",
+  "description": "La borsa con tre grandi tasche esterne e interno realizzato recuperando la plastica di teli e di sacchi di sementi, terriccio, etc.. Tessuti e fantasie abbinati con creatività.",
+  "availability": "Disponibile su richiesta",
+  "price": 80,
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Giardinetta in arrivo"
+   }
+  ],
+  "featured": true,
+  "publishedAt": "2026-06-23"
+ },
+ {
+  "id": "p09",
+  "slug": "brina",
+  "title": "Brina",
+  "category": "borse",
+  "shortDescription": "Morbida, alta e stretta, con fodera colorata e chiusura interna a fiocco.",
+  "description": "La borsa morbida, alta e stretta, con manici coordinati, fodera colorata e chiusura interna a fiocco. Linea natalizia in scozzese blu-verde e rosso-verde, avana-grigio.",
+  "availability": "Disponibile su richiesta",
+  "variants": [
+   "Scozzese blu-verde",
+   "Scozzese rosso-verde",
+   "Avana-grigio"
+  ],
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Brina in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-22"
+ },
+ {
+  "id": "p10",
+  "slug": "lampo",
+  "title": "Lampo",
+  "category": "borse",
+  "shortDescription": "Piccola, colorata, versatile: una pochette con cerniere colorate.",
+  "description": "Piccola, colorata, versatile. Una pratica pochette con cerniere colorate, pensata per custodire piccoli attrezzi da giardinaggio, bustine di semi, occhiali, fazzoletti e tutti quei piccoli oggetti che vogliamo avere sempre a portata di mano. Un accessorio allegro e funzionale, da portare in borsa, in giardino o in viaggio, adatto a grandi e piccoli.",
+  "availability": "Disponibile su richiesta",
+  "price": 22,
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Lampo in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-21"
+ },
+ {
+  "id": "p11",
+  "slug": "sentiero",
+  "title": "Sentiero",
+  "category": "borse",
+  "shortDescription": "La libertà di muoversi: uno zaino pratico e versatile.",
+  "description": "Uno zaino pratico e versatile, pensato per accompagnare le passeggiate nella natura, le giornate in giardino e i piccoli viaggi quotidiani. Informale e funzionale, unisce la creatività degli abbinamenti tessili al piacere di muoversi con le mani libere.",
+  "availability": "Disponibile su richiesta",
+  "price": 45,
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Sentiero in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-20"
+ },
+ {
+  "id": "p12",
+  "slug": "cargo",
+  "title": "Cargo",
+  "category": "borse",
+  "shortDescription": "Un borsello dal carattere sportivo e contemporaneo.",
+  "description": "Un borsello dal carattere sportivo e contemporaneo, pensato per custodire telefono, chiavi, portafoglio e piccoli oggetti personali. Realizzato in tessuti dalle diverse consistenze, anche in denim con dettagli a contrasto, è un accessorio pratico e informale, ideale in città, in viaggio e nel tempo libero.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "borsa",
+    "alt": "Foto di Cargo in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-19"
+ },
+ {
+  "id": "p13",
+  "slug": "coltiva-lungo",
+  "title": "Coltiva Lungo",
+  "category": "grembiuli",
+  "shortDescription": "Grembiule unisex con tasche per attrezzi, semi e piccoli accessori.",
+  "description": "Pratico e versatile, dotato di tasche per tenere a portata di mano attrezzi, semi e piccoli accessori. Pensato per il giardinaggio, il floral design e le attività creative, coniuga funzionalità, protezione e originalità. Unisex.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "grembiule",
+    "alt": "Foto di Coltiva Lungo in arrivo"
+   }
+  ],
+  "featured": true,
+  "publishedAt": "2026-06-18"
+ },
+ {
+  "id": "p14",
+  "slug": "coltiva-corto",
+  "title": "Coltiva Corto",
+  "category": "grembiuli",
+  "shortDescription": "Grembiule unisex leggero e funzionale, con comode tasche.",
+  "description": "Leggero e funzionale, con comode tasche portaoggetti. Lascia ampia libertà di movimento ed è ideale per il giardinaggio, le composizioni floreali e i piccoli lavori manuali. Unisex.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "grembiule",
+    "alt": "Foto di Coltiva Corto in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-17"
+ },
+ {
+  "id": "p15",
+  "slug": "coltiva-junior",
+  "title": "Coltiva Junior",
+  "category": "grembiuli",
+  "shortDescription": "Grembiule per bambini, colorato e divertente.",
+  "description": "Colorato e divertente, con pratiche tasche per custodire piccoli attrezzi, semi e preziosi tesori raccolti in natura. Pensato per seminare, piantare, esplorare e coltivare la curiosità fin da piccoli. Per bambini.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "grembiule",
+    "alt": "Foto di Coltiva Junior in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-16"
+ },
+ {
+  "id": "p16",
+  "slug": "sacchetti-dipinti",
+  "title": "Sacchetti dipinti a mano",
+  "category": "sacchetti",
+  "shortDescription": "Sacchetti in tessuti antichi dipinti a mano con bulbi.",
+  "description": "Sacchetti realizzati recuperando tessuti antichi e dipinti a mano, pensati per custodire bulbi, semi o piccoli kit di semina. Ogni sacchetto è unico e racconta una storia: quella di un tessuto che ritrova una nuova vita e di una pianta che deve ancora nascere. Un piccolo dono per coltivare passioni, condividere la bellezza della natura e riscoprire il piacere dell'attesa.",
+  "availability": "Disponibile su richiesta",
+  "images": [
+   {
+    "src": "sacchetto",
+    "alt": "Foto di Sacchetti dipinti a mano in arrivo"
+   }
+  ],
+  "featured": true,
+  "publishedAt": "2026-06-15"
+ }
 ]

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import { experiences, experiencesIntro } from '../../config/experiences';
+import { absoluteUrl, pathFor } from '../../config/site';
+import { breadcrumbSchema } from '../../lib/content';
+const crumbs = breadcrumbSchema([{ name: 'Home', url: absoluteUrl('/') }, { name: 'Esperienze e laboratori', url: absoluteUrl('/esperienze/') }]);
+const list = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: experiences.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.title, url: absoluteUrl(`/esperienze/${x.slug}/`) })) };
+---
+<BaseLayout title="Laboratori di botanica a Roma | Esperienze Floriá" description="Incontri e laboratori di botanica a Roma per riconoscere alberi, arbusti e fiori attraverso l'osservazione diretta. Scopri le Esperienze Floriá." structuredData={[crumbs, list]}>
+  <div class="wrap page-intro"><span class="eyebrow">ESPERIENZE FLORIÁ</span><h1>Laboratori di botanica a Roma: {experiencesIntro.title.replace('.', '')}</h1><p><strong>{experiencesIntro.lead}</strong></p>{experiencesIntro.paragraphs.map((t) => <p>{t}</p>)}</div>
+  <section class="wrap section" aria-label="Laboratori proposti"><div class="experience-grid">{experiences.map((x) => <article class="experience-card"><span class="experience-number" aria-hidden="true">{x.number}</span><h2><a href={pathFor(`/esperienze/${x.slug}/`)}>{x.title}</a></h2><p>{x.summary}</p><a class="card-link" href={pathFor(`/esperienze/${x.slug}/`)}>Scopri il laboratorio <span aria-hidden="true">↗</span></a></article>)}</div></section>
+  <section class="contact-band experience-banner"><div class="wrap contact-band-inner"><div><span class="eyebrow">SU MISURA</span><h2>Vuoi organizzare<br /><em>un evento?</em></h2></div><div><p>Incontri e laboratori si possono organizzare anche per gruppi, scuole e occasioni speciali. Scrivici per raccontarci cosa hai in mente.</p><Button href="/contatti/" variant="outline">Organizza un evento con noi</Button></div></div></section>
+</BaseLayout>

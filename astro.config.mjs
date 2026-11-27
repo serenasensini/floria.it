@@ -5,5 +5,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: process.env.FLORIA_PREVIEW === 'true' ? 'https://serenasensini.github.io' : 'https://floria.it',
   base: process.env.FLORIA_PREVIEW === 'true' ? '/floria.it' : '/',
-  integrations: [sitemap()],
+  integrations: [
+    // Le pagine di ordinamento duplicano /collezione/ e sono noindex: restano fuori dalla sitemap.
+    sitemap({ filter: (page) => !page.includes('/collezione/ordine/') }),
+  ],
 });

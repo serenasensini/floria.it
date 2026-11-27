@@ -2,9 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Collection from '../../components/Collection.astro';
+import CatalogBanner from '../../components/CatalogBanner.astro';
+import { pathFor } from '../../config/site';
 const products = await getCollection('products');
 ---
-<BaseLayout title="Collezione | Floria" description="Esplora borse, borselli, guanti, shopper, giacchetti e grembiuli ispirati al mondo botanico.">
-  <div class="wrap page-intro"><span class="eyebrow">IL GIARDINO DELLE IDEE</span><h1>La collezione</h1><p>Forme da indossare, dettagli da custodire. Scopri le creazioni ispirate alla natura.</p><p class="demo-note">Catalogo e immagini dimostrativi: nomi e caratteristiche sono esempi da confermare.</p></div>
+<BaseLayout title="Collezione di borse e grembiuli artigianali | Floriá" description="Borse e accessori, grembiuli Coltiva e sacchetti dipinti a mano Fiorirà: la collezione artigianale Floriá, disegnata da una botanica e realizzata a Roma.">
+  <div class="wrap page-intro"><span class="eyebrow">IL GIARDINO DELLE IDEE</span><h1>Borse e grembiuli artigianali ispirati alle piante</h1><p>Forme da indossare, dettagli da custodire: borse e accessori, grembiuli Coltiva e sacchetti Fiorirà, disegnati da una botanica e realizzati a Roma. <a class="text-link" href={pathFor("/faq/")}>Domande frequenti ↗</a></p><p class="demo-note">Le fotografie dei prodotti sono in arrivo.</p></div>
   <section class="wrap collection-section" aria-label="Catalogo delle creazioni"><Collection products={products} /></section>
+  <CatalogBanner />
 </BaseLayout>

@@ -1,5 +1,8 @@
 ---
+import logo from '../assets/brand/logo-floria.svg';
+import logoBn from '../assets/brand/logo-floria-bn.svg';
 interface Props { variant?: 'light' | 'dark'; }
 const { variant = 'light' } = Astro.props;
+const src = variant === 'dark' ? logoBn : logo;
 ---
-<span class:list={['brand-logo', `brand-logo--${variant}`]} aria-label="Floria">FLORIA</span>
+<img class:list={['brand-logo', `brand-logo--${variant}`]} src={src.src} width="152" height="97" alt="Floriá" loading={variant === 'dark' ? 'lazy' : 'eager'} decoding="async" />

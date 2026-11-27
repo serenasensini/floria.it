@@ -2,12 +2,17 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Collection from '../../../components/Collection.astro';
-import { categories, type Category } from '../../../config/site';
+import { categories, categoryInfo, absoluteUrl, pathFor, catalogPdf, type Category } from '../../../config/site';
+import { breadcrumbSchema, productUrl } from '../../../lib/content';
 export function getStaticPaths() { return Object.keys(categories).map((categoria) => ({ params: { categoria } })); }
 const category = Astro.params.categoria as Category;
+const info = categoryInfo[category];
 const products = await getCollection('products');
+const inCategory = products.filter((p) => p.data.category === category);
+const crumbs = breadcrumbSchema([{ name: 'Home', url: absoluteUrl('/') }, { name: 'Collezione', url: absoluteUrl('/collezione/') }, { name: categories[category], url: absoluteUrl(`/collezione/categoria/${category}/`) }]);
+const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: info.h1, description: info.metaDescription, mainEntity: { '@type': 'ItemList', itemListElement: inCategory.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.data.title, url: new URL(productUrl(p), Astro.site ?? 'https://floria.it').href })) } };
 ---
-<BaseLayout title={`${categories[category]} | Collezione Floria`} description={`Esplora ${categories[category].toLowerCase()} ispirati al giardino nella collezione dimostrativa Floria.`}>
-  <div class="wrap page-intro"><span class="eyebrow">COLLEZIONE / {categories[category]}</span><h1>{categories[category]}</h1><p>Una selezione di creazioni ispirate al mondo botanico.</p><p class="demo-note">Catalogo e immagini dimostrativi, da confermare.</p></div>
+<BaseLayout title={info.metaTitle} description={info.metaDescription} structuredData={[crumbs, list]}>
+  <div class="wrap page-intro category-intro"><span class="eyebrow">COLLEZIONE / {categories[category]}</span><h1>{info.h1}</h1><p class="tagline">{info.tagline}</p>{info.intro.map((t) => <p>{t}</p>)}<p><a class="text-link" href={pathFor("/faq/")}>Domande frequenti ↗</a> · <a class="text-link" href={pathFor(catalogPdf)} download="Catalogo-Floria.pdf">Scarica il catalogo (PDF) ↓</a></p><p class="demo-note">Le fotografie dei prodotti sono in arrivo.</p></div>
   <section class="wrap collection-section" aria-label="Catalogo delle creazioni"><Collection products={products} category={category} /></section>
 </BaseLayout>

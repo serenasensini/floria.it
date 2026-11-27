@@ -1,4 +1,4 @@
-# Floria
+# Floriá
 
 Vetrina statica Astro per un brand artigianale ispirato al giardino. Il sito è una **demo**: prodotti, date, eventi, illustrazioni e parti del racconto sono segnaposto e devono essere revisionati e approvati dalla cliente prima di qualsiasi pubblicazione. Non ci sono carrello, pagamenti, account, form o invio di dati.
 

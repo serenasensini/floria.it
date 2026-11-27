@@ -1,6 +1,83 @@
 [
-  {"id":"e01","slug":"incontro-tra-foglie","title":"Incontro tra le foglie","date":"2027-05-16","location":"[Luogo da definire]","description":"Un esempio di incontro dedicato a creazioni, piante e conversazioni. Evento dimostrativo: data e luogo non sono confermati.","images":[{"src":"serra","alt":"Illustrazione segnaposto per un evento in serra"}],"confirmed":false},
-  {"id":"e02","slug":"sfilata-in-giardino","title":"Sfilata in giardino","date":"2027-06-20","location":"[Luogo da definire]","description":"Un esempio di sfilata all'aperto, immaginata tra forme botaniche e gesti artigianali. Evento dimostrativo: data e luogo non sono confermati.","images":[{"src":"sfilata","alt":"Illustrazione segnaposto per una sfilata in giardino"}],"confirmed":false},
-  {"id":"e03","slug":"atelier-aperto","title":"Atelier aperto","date":"2025-09-14","location":"[Luogo da definire]","description":"Un esempio di giornata dedicata al racconto del lavoro artigianale. Evento dimostrativo: data e luogo non sono confermati.","images":[{"src":"atelier","alt":"Illustrazione segnaposto per un atelier aperto"}],"confirmed":false},
-  {"id":"e04","slug":"giornata-botanica","title":"Una giornata botanica","date":"2025-05-18","location":"[Luogo da definire]","description":"Un esempio di appuntamento tra ispirazioni vegetali e creazioni da scoprire. Evento dimostrativo: data e luogo non sono confermati.","images":[{"src":"serra","alt":"Illustrazione segnaposto per una giornata botanica"}],"confirmed":false}
+ {
+  "id": "e01",
+  "slug": "evento-10-maggio-2026",
+  "title": "Evento Floriá del 10 maggio",
+  "date": "2026-05-10",
+  "description": "Le immagini dell'evento Floriá del 10 maggio 2026.",
+  "images": [
+   {
+    "src": "evento-10-05-2026/dsc_1213.jpg",
+    "alt": "Gruppo di amiche e collaboratrici Floriá in posa tra gli alberi dell'orto botanico, alcune con il grembiule"
+   },
+   {
+    "src": "evento-10-05-2026/dsc_1231.jpg",
+    "alt": "Visitatrici osservano borse e tracolle in tessuto appese a uno stendino durante l'evento Floriá"
+   },
+   {
+    "src": "evento-10-05-2026/dsc_1238.jpg",
+    "alt": "Due visitatrici sorridenti sotto il gazebo dell'evento, nel parco dell'orto botanico"
+   },
+   {
+    "src": "evento-10-05-2026/dsc_1241.jpg",
+    "alt": "Banco espositivo Floriá sotto il gazebo, con borse in tessuto e visitatori che le guardano"
+   },
+   {
+    "src": "evento-10-05-2026/dsc_1780.jpg",
+    "alt": "Biglietti da visita Floriá nella tasca di una borsa in denim con inserti a righe"
+   },
+   {
+    "src": "evento-10-05-2026/dsc_1785.jpg",
+    "alt": "Cartoline illustrate Floriá nella tasca di una borsa in denim blu a righe"
+   },
+   {
+    "src": "evento-10-05-2026/dsc_1791.jpg",
+    "alt": "Stendino con borse e grembiuli Floriá in tessuti coordinati, tra le palme del giardino"
+   },
+   {
+    "src": "evento-10-05-2026/pp1032col.jpg",
+    "alt": "Borsa Floriá in denim con manici in bambù e cartolina illustrata nella tasca esterna"
+   },
+   {
+    "src": "evento-10-05-2026/pp1035col.jpg",
+    "alt": "Pochette Floriá con cerniere colorate in tessuti a motivi esotici, accanto a borse in denim"
+   }
+  ],
+  "confirmed": true
+ },
+ {
+  "id": "e02",
+  "slug": "sfilata-ottobre-2026",
+  "title": "Sfilata di ottobre",
+  "date": "2026-10-01",
+  "dateLabel": "Ottobre 2026",
+  "description": "Le immagini della sfilata Floriá di ottobre 2026.",
+  "images": [
+   {
+    "src": "sfilata-ottobre-2026/pp2059col.jpg",
+    "alt": "Locandina illustrata Floriá con una serra botanica, accanto a sacchetti dipinti a mano in un cesto e fiori arancioni"
+   },
+   {
+    "src": "sfilata-ottobre-2026/pp2187col.jpg",
+    "alt": "Borsa Floriá blu a trama geometrica con tasche coordinate, appoggiata su una poltroncina rossa"
+   },
+   {
+    "src": "sfilata-ottobre-2026/pp1370030bn.jpg",
+    "alt": "Una partecipante attraversa la sala con una borsa in tessuto in mano, tra le sedute allestite per la sfilata (bianco e nero)"
+   },
+   {
+    "src": "sfilata-ottobre-2026/pp2298bn.jpg",
+    "alt": "Tre ospiti sorridono e chiacchierano a braccetto nel giardino durante la sfilata (bianco e nero)"
+   },
+   {
+    "src": "sfilata-ottobre-2026/pp2234bn.jpg",
+    "alt": "Due modelle in camicia bianca e gonna con tasche camminano lungo il viale del giardino (bianco e nero)"
+   },
+   {
+    "src": "sfilata-ottobre-2026/pp2101bn.jpg",
+    "alt": "Due modelle in camicia bianca e gonna con tasche in posa sotto un albero (bianco e nero)"
+   }
+  ],
+  "confirmed": true
+ }
 ]

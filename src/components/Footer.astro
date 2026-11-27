@@ -2,14 +2,14 @@
 import BrandLogo from './BrandLogo.astro';
 import EmailButton from './EmailButton.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
-import { site, pathFor } from '../config/site';
+import { site, pathFor, placeholders, catalogPdf } from '../config/site';
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div><a class="brand-link" href={pathFor("/")} aria-label="Floria, pagina iniziale"><BrandLogo variant="dark" /></a><p>Creazioni artigianali<br />ispirate al mondo botanico.</p></div>
-    <div><h2>Esplora</h2><a href={pathFor("/collezione/")}>La collezione</a><a href={pathFor("/chi-sono/")}>La storia</a><a href={pathFor("/eventi/")}>Eventi e sfilate</a></div>
-    <div><h2>Restiamo in contatto</h2><EmailButton /><WhatsAppButton />{site.instagram ? <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a> : <span>Social non ancora disponibili</span>}</div>
-    <div><h2>Informazioni</h2><a href={pathFor("/contatti/")}>Contatti</a><a href={pathFor("/privacy/")}>Privacy</a><a href={pathFor("/#rivedi-cancello")} data-replay-gate>Rivedi l'ingresso</a></div>
+    <div><a class="brand-link" href={pathFor("/")} aria-label="Floriá, pagina iniziale"><BrandLogo variant="dark" /></a><p>Creazioni artigianali ispirate<br />al mondo botanico · {site.locality}</p></div>
+    <div><h2>Esplora</h2><a href={pathFor("/collezione/")}>La collezione</a><a href={pathFor("/chi-sono/")}>La storia</a><a href={pathFor("/esperienze/")}>Esperienze e laboratori</a><a href={pathFor("/eventi/")}>Eventi e sfilate</a><a href={pathFor(catalogPdf)} download="Catalogo-Floria.pdf">Catalogo (PDF)</a></div>
+    <div><h2>Restiamo in contatto</h2><EmailButton /><WhatsAppButton />{site.instagram ? <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a> : <span>{placeholders.instagram}</span>}</div>
+    <div><h2>Informazioni</h2><a href={pathFor("/faq/")}>Domande frequenti</a><a href={pathFor("/contatti/")}>Contatti</a><a href={pathFor("/privacy/")}>Privacy</a><a href={pathFor("/#rivedi-cancello")} data-replay-gate>Rivedi l'ingresso</a></div>
   </div>
-  <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Floria</span><span>Un piccolo giardino di idee.</span></div>
+  <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Floriá</span><span>Un piccolo giardino di idee.</span></div>
 </footer>

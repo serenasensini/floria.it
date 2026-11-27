@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import { experiences } from '../../config/experiences';
+import { absoluteUrl, pathFor, site } from '../../config/site';
+import { breadcrumbSchema } from '../../lib/content';
+export function getStaticPaths() { return experiences.map((x) => ({ params: { slug: x.slug }, props: { x } })); }
+const { x } = Astro.props;
+const others = experiences.filter((o) => o.slug !== x.slug);
+const crumbs = breadcrumbSchema([{ name: 'Home', url: absoluteUrl('/') }, { name: 'Esperienze e laboratori', url: absoluteUrl('/esperienze/') }, { name: x.title, url: absoluteUrl(`/esperienze/${x.slug}/`) }]);
+const course = { '@context': 'https://schema.org', '@type': 'Course', name: x.title, description: x.description.join(' '), inLanguage: 'it', provider: { '@type': 'Organization', '@id': absoluteUrl('/#organization'), name: site.name, url: absoluteUrl('/') }, about: 'Botanica' };
+const details = ['Durata', 'Numero di partecipanti', 'Età consigliata', 'Costo', 'Date e luogo'];
+---
+<BaseLayout title={`Laboratorio: ${x.title} | Floriá`} description={x.metaDescription} structuredData={[crumbs, course]}>
+  <div class="wrap detail-wrap"><nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href={pathFor("/")}>Home</a><span>/</span><a href={pathFor("/esperienze/")}>Esperienze e laboratori</a><span>/</span><span aria-current="page">{x.title}</span></nav>
+    <div class="page-intro" style="padding-inline:0"><span class="eyebrow">ESPERIENZE FLORIÁ · LABORATORIO {x.number}</span><h1>{x.title}: laboratorio di botanica a Roma</h1>{x.description.map((t, i) => <p class={i === 0 ? 'lead' : undefined}>{t}</p>)}</div>
+    <section class="prose" aria-labelledby="cosa-si-fa"><h2 id="cosa-si-fa">Cosa si fa</h2><ul class="checklist">{x.activities.map((a) => <li>{a}</li>)}</ul></section>
+    <section class="prose section" aria-labelledby="info-pratiche"><h2 id="info-pratiche">Informazioni pratiche</h2><dl class="facts">{details.map((d) => <div><dt>{d}</dt><dd class="pending">[da definire]</dd></div>)}</dl><p class="demo-note">Per date, costi e prenotazioni scrivici dalla pagina contatti: ti rispondiamo con tutti i dettagli.</p><Button href="/contatti/">Richiedi informazioni</Button></section>
+    <section class="section related"><div class="section-heading"><span class="eyebrow">ALTRE ESPERIENZE</span><h2>Continua a esplorare</h2></div><div class="experience-grid">{others.map((o) => <article class="experience-card"><span class="experience-number" aria-hidden="true">{o.number}</span><h3><a href={pathFor(`/esperienze/${o.slug}/`)}>{o.title}</a></h3><p>{o.summary}</p><a class="card-link" href={pathFor(`/esperienze/${o.slug}/`)}>Scopri il laboratorio <span aria-hidden="true">↗</span></a></article>)}<article class="experience-card"><span class="experience-number" aria-hidden="true">★</span><h3>Eventi e sfilate</h3><p>Incontri, eventi e sfilate Floriá: guarda le foto delle ultime occasioni.</p><a class="card-link" href={pathFor('/eventi/')}>Vai agli eventi <span aria-hidden="true">↗</span></a></article></div></section>
+    <a class="back-link" href={pathFor("/esperienze/")}>← Tutte le esperienze</a>
+  </div>
+</BaseLayout>

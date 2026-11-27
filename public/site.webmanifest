@@ -1,0 +1,14 @@
+{
+  "name": "Floriá",
+  "short_name": "Floriá",
+  "description": "Borse e grembiuli artigianali ispirati alle piante e all'orto botanico.",
+  "lang": "it",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#F5F1E7",
+  "theme_color": "#1B8978",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
