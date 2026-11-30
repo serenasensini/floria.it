@@ -4,18 +4,18 @@ export const site = {
   url: import.meta.env.SITE || 'https://floria.it',
   locality: 'Roma',
   // Recapiti: impostare qui i valori reali quando disponibili (verranno usati ovunque, JSON-LD incluso).
-  email: null as string | null,
-  whatsapp: null as string | null, // solo cifre con prefisso, es. 393331234567
-  instagram: null as string | null, // URL completo del profilo
+  email: 'flavia@floria.garden' as string | null,
+  whatsapp: '393397658907' as string | null, // solo cifre con prefisso, es. 393331234567
+  phoneDisplay: '+39 339 765 8907',
+  instagram: 'https://www.instagram.com/fiori_e_giardinaggio/' as string | null, // URL completo del profilo
   address: null as string | null, // indirizzo di atelier o punto di ritrovo, se pubblico
 };
 
-// Testi mostrati finché i recapiti non sono stati comunicati.
+// Testi mostrati se un recapito viene tolto dalla configurazione.
 export const placeholders = {
   email: '[indirizzo email da inserire]',
   whatsapp: '[numero WhatsApp da inserire]',
   instagram: '[profilo Instagram da inserire]',
-  address: '[indirizzo da inserire]',
 };
 
 export const pathFor = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}${path}`;
