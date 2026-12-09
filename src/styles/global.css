@@ -240,3 +240,4 @@ blockquote { margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--
 .garden-gate.is-opening { opacity: 0; transition-delay: .85s; }
 @media (max-height: 640px) { .gate-sub, .gate-bud { display: none; } .gate-door { height: 44vh; } }
 @media (max-width: 800px) { .band-vine { width: 38px; opacity: .45; } .hero-band .hero { padding-inline: 3rem; } .gate-vine { opacity: .85; width: 56px; } .gate-vine--l2, .gate-vine--r2 { display: none; } }
+@media (prefers-reduced-motion: reduce) { .garden-gate { display: none !important; } }

@@ -1,4 +1,4 @@
-<dialog class="garden-gate" aria-labelledby="gate-title" aria-describedby="gate-description">
+<dialog class="garden-gate" open aria-labelledby="gate-title" aria-describedby="gate-description">
   <svg class="gate-vine gate-vine--l" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
   <svg class="gate-vine gate-vine--r" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
   <svg class="gate-vine gate-vine--l2" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
@@ -70,24 +70,16 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     // Crawler e strumenti di misura non vedono mai l'introduzione: il contenuto resta sempre il primo schermo.
     const automated = navigator.webdriver || /bot|crawl|spider|lighthouse|headless|google-inspectiontool/i.test(navigator.userAgent);
-    const replay = location.hash === '#rivedi-cancello';
-    let timer: number | undefined;
+    // Il cancello è già aperto nell'HTML (nessun ritardo); lo chiudiamo solo dove non va mostrato.
+    if (reduced.matches || automated) gate.close();
     const close = (animate: boolean) => {
-      window.clearTimeout(timer);
       if (animate && !reduced.matches) {
         gate.classList.add('is-opening');
         window.setTimeout(() => { gate.close(); gate.classList.remove('is-opening'); }, 1400);
       } else gate.close();
     };
-    // Non modale e dopo il caricamento: non blocca il rendering né l'interazione e si apre da sola in pochi secondi.
-    const open = (auto: boolean) => {
-      gate.show();
-      if (auto) timer = window.setTimeout(() => close(true), 2600);
-    };
-    if (!reduced.matches && !automated) {
-      window.addEventListener('load', () => window.setTimeout(() => open(!replay), 400), { once: true });
-    }
-    if (replay) history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash === '#rivedi-cancello') history.replaceState(null, '', location.pathname + location.search);
+    // Si apre solo con il clic su «Entra nel giardino».
     gate.querySelector('[data-enter]')?.addEventListener('click', () => close(true));
     gate.querySelector('[data-skip]')?.addEventListener('click', () => close(false));
     gate.addEventListener('cancel', (event) => { event.preventDefault(); close(false); });
@@ -95,7 +87,7 @@
     document.querySelectorAll<HTMLAnchorElement>('a[data-replay-gate]').forEach((link) => {
       link.addEventListener('click', (event) => {
         if (reduced.matches) return;
-        event.preventDefault(); open(false);
+        event.preventDefault(); gate.show();
       });
     });
   }
