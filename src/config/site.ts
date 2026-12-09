@@ -1,7 +1,7 @@
 export const site = {
   name: 'Floriá',
   alternateName: 'Floria',
-  url: import.meta.env.SITE || 'https://floria.it',
+  url: import.meta.env.SITE || 'https://floria.garden',
   locality: 'Roma',
   // Recapiti: impostare qui i valori reali quando disponibili (verranno usati ovunque, JSON-LD incluso).
   email: 'flavia@floria.garden' as string | null,

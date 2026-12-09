@@ -27,3 +27,4 @@ pnpm-debug.log*
 
 # anteprime per il cliente (non committare)
 preview/
+docs/preventivo.md
