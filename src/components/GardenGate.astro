@@ -1,10 +1,65 @@
 <dialog class="garden-gate" aria-labelledby="gate-title" aria-describedby="gate-description">
-  <div class="gate-leaf gate-left" aria-hidden="true"><div class="gate-pane"></div><span class="gate-flower">✳</span></div>
-  <div class="gate-leaf gate-right" aria-hidden="true"><div class="gate-pane"></div><span class="gate-flower">✳</span></div>
-  <div class="gate-content">
-    <span class="eyebrow">Benvenuti nel mondo di</span>
+  <svg class="gate-vine gate-vine--l" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
+  <svg class="gate-vine gate-vine--r" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
+  <svg class="gate-vine gate-vine--l2" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
+  <svg class="gate-vine gate-vine--r2" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="gate-leaf-art" viewBox="0 0 95 178">
+      <rect x="1.5" y="1.5" width="92" height="175" rx="3" fill="#86a37f" stroke="#d8c98e" stroke-width="2.5" />
+      <path d="M10 84V47A37.5 37.5 0 0 1 85 47V84Z" fill="#efe3bf" stroke="#d8c98e" stroke-width="2" />
+      <path d="M47.5 9.5V84M10 36H85M10 62H85" stroke="#d8c98e" stroke-width="1.6" fill="none" />
+      <path d="M24 84c-6-8-5-14 0-18c5 4 6 10 0 18ZM71 84c6-8 5-14 0-18c-5 4-6 10 0 18Z" fill="#86a37f" />
+      <rect x="14" y="96" width="67" height="70" rx="9" fill="#7d9a76" stroke="#d8c98e" stroke-width="2" />
+      <path d="M47.5 154V112M47.5 142c-10-2-14-8-14-14c8 1 14 6 14 14ZM47.5 134c10-2 14-8 14-14c-8 1-14 6-14 14ZM47.5 122c-6-2-8-6-8-10c5 1 8 4 8 10Z" fill="#d8c98e" stroke="#d8c98e" stroke-width="1.6" />
+      <circle cx="89" cy="92" r="2.6" fill="#d8c98e" />
+    </symbol>
+  </svg>
+  <div class="gate-head">
+    <svg class="gate-bud" viewBox="0 0 60 36" aria-hidden="true"><path d="M30 34V14M30 22C20 22 12 14 8 6C20 6 28 12 30 22ZM30 22C40 22 48 14 52 6C40 6 32 12 30 22Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /><path d="M30 20C24 16 24 8 30 2C36 8 36 16 30 20Z" fill="currentColor" /></svg>
     <p id="gate-title" class="gate-logo">FLORIÁ</p>
-    <p id="gate-description">Un giardino di idee da indossare.</p>
+  </div>
+  <div class="gate-door" aria-hidden="true">
+    <svg class="gate-frame" viewBox="0 0 300 400">
+      <defs>
+        <clipPath id="gate-glass"><path d="M36 192V150A114 114 0 0 1 264 150V192Z" /></clipPath>
+        <linearGradient id="gate-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8c6" /><stop offset="1" stop-color="#e6d7a8" /></linearGradient>
+      </defs>
+      <g fill="none" stroke="#d8c98e" stroke-width="3" stroke-linecap="round">
+        <path d="M20 398V150A130 130 0 0 1 280 150V398" />
+        <path d="M30 398V150A120 120 0 0 1 270 150V398" stroke-width="1.5" />
+        <path d="M150 20C138 20 130 10 138 4C144 0 150 6 144 10M150 20C162 20 170 10 162 4C156 0 150 6 156 10" stroke-width="2" />
+      </g>
+      <path d="M36 192V150A114 114 0 0 1 264 150V192Z" fill="#efe3bf" fill-opacity=".55" />
+      <g clip-path="url(#gate-glass)" stroke="#d8c98e" stroke-width="1.6" fill="none">
+        <path d="M63 30V192M90 30V192M120 30V192M150 30V192M180 30V192M210 30V192M237 30V192M30 70H270M30 105H270M30 140H270M30 168H270" />
+      </g>
+      <path d="M36 192H264V214H36Z" fill="#6f8a66" stroke="#d8c98e" stroke-width="2" />
+      <g fill="none" stroke="#d8c98e" stroke-width="2" stroke-linecap="round">
+        <path d="M44 203C70 186 100 222 130 203S150 197 150 203S170 222 200 203S230 186 256 203" />
+        <circle cx="108" cy="201" r="6" /><circle cx="192" cy="201" r="6" />
+      </g>
+      <rect x="55" y="214" width="190" height="176" fill="url(#gate-room)" />
+      <g>
+        <path d="M55 330H245" stroke="#c9b87a" stroke-width="2" />
+        <path d="M82 352h34l-4 36H86Z M184 352h34l-4 36h-26Z M126 336h22l-3 24h-16Z" fill="#c99878" />
+        <path d="M99 352c-16-8-20-24-12-34c10 6 14 20 12 34ZM99 352c14-10 18-26 10-36c-10 8-12 22-10 36ZM201 352c-16-8-20-24-12-34c10 6 14 20 12 34ZM201 352c14-10 18-26 10-36c-10 8-12 22-10 36ZM137 336c-8-8-8-18-2-24c8 6 8 16 2 24Z" fill="#7a9a72" />
+        <path d="M118 222V300M114 222h8M182 222V300M178 222h8" stroke="#5f7b5b" stroke-width="3" fill="none" />
+      </g>
+      <g fill="#86a37f" stroke="#d8c98e" stroke-width="2">
+        <rect x="28" y="218" width="24" height="172" rx="2" /><rect x="248" y="218" width="24" height="172" rx="2" />
+      </g>
+      <g stroke="#d8c98e" stroke-width="1.5" fill="none">
+        <path d="M28 270H52M28 322H52M248 270H272M248 322H272M40 372V280M260 372V280" />
+        <path d="M40 300c-7-4-8-9-4-12c5 3 6 7 4 12ZM40 340c7-4 8-9 4-12c-5 3-6 7-4 12ZM260 300c-7-4-8-9-4-12c5 3 6 7 4 12ZM260 340c7-4 8-9 4-12c-5 3-6 7-4 12Z" fill="#d8c98e" />
+      </g>
+      <path d="M20 392H280" stroke="#d8c98e" stroke-width="5" />
+    </svg>
+    <div class="gate-leaf gate-left"><svg viewBox="0 0 95 178"><use href="#gate-leaf-art" /></svg></div>
+    <div class="gate-leaf gate-right"><svg viewBox="0 0 95 178"><use href="#gate-leaf-art" /></svg></div>
+  </div>
+  <div class="gate-foot">
+    <p class="gate-tagline">Entra nel mondo di Floriá</p>
+    <p id="gate-description" class="gate-sub">Un giardino di idee da indossare.</p>
     <button class="button button--solid" type="button" data-enter>Entra nel giardino <span aria-hidden="true">→</span></button>
     <button class="gate-skip" type="button" data-skip>Salta l'introduzione</button>
   </div>

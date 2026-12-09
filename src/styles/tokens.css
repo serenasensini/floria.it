@@ -1,15 +1,26 @@
+/* Palette ispirata ai riferimenti del cliente (assets/inspo): verde salvia, crema, oro tenue e terracotta. */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2") format("woff2"); }
 :root {
-  --color-paper: #F5F1E7;
-  --color-glass: #CFE8E3;
-  --color-brand: #1B8978;
-  --color-ink: #303D3A;
-  --color-flower: #D4A1AD;
-  --color-leaf: #7E8A62;
-  --color-clay: #AD755D;
-  --color-brand-dark: #167567;
-  --color-accent: #FDDDC1;
-  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-paper: #F2E9CF;       /* crema: sfondo dei contenuti */
+  --color-glass: #E8DDB9;       /* crema più scuro: card e riquadri */
+  --color-brand: #708B68;       /* verde salvia dei riferimenti */
+  --color-brand-dark: #4B6648;  /* salvia profondo: accenti su crema */
+  --color-sage-deep: #53704F;   /* fondo di header, hero, fascia storia */
+  --color-footer: #3F5740;
+  --color-ink: #243828;         /* testo su crema */
+  --color-on-green: #F7F0DA;    /* testo su verde */
+  --color-gold: #D8C98E;        /* decori e filetti */
+  --color-gold-deep: #A8975A;
+  --color-line: #CDBF94;
+  --color-flower: #D49A73;      /* terracotta/pesca */
+  --color-clay: #C98963;
+  --color-leaf: #B9BE96;
+  --color-accent: #F0D5B4;
+  --font-display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --space-section: clamp(5rem, 9vw, 9rem);
   --motion-gate: 1.4s;
 }
