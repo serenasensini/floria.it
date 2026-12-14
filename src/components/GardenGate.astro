@@ -81,8 +81,8 @@
     const close = (animate: boolean) => {
       if (animate && !reduced.matches) {
         gate.classList.add('is-opening');
-        window.setTimeout(() => { gate.close(); gate.classList.remove('is-opening'); }, 2900);
-      } else gate.close();
+        window.setTimeout(() => { gate.close(); gate.classList.remove('is-opening'); window.scrollTo(0, 0); }, 2900);
+      } else { gate.close(); window.scrollTo(0, 0); }
     };
     if (location.hash === '#rivedi-cancello') history.replaceState(null, '', location.pathname + location.search);
     // Si apre solo con il clic su «Entra nel giardino».

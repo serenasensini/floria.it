@@ -229,6 +229,8 @@ blockquote { margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--
 /* ——— Cancello d'ingresso ——— */
 .garden-gate { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--color-on-green); text-align: center; background: radial-gradient(ellipse at 50% 55%, #7a9572 0%, #668262 55%, #5a7557 100%); transition: opacity .5s ease; }
 .garden-gate[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; }
+/* Il cancello non è modale: senza il blocco, rotella e touch fanno scorrere la pagina dietro. */
+html:has(.garden-gate[open]) { overflow: hidden; }
 .garden-gate::backdrop { background: transparent; }
 .gate-vine { position: absolute; top: 0; height: 100%; width: clamp(48px, 8vw, 110px); color: var(--color-gold); opacity: .38; pointer-events: none; --vine-eye: #668262; }
 .gate-vine--l { left: 0; } .gate-vine--r { right: 0; transform: scaleX(-1); }
