@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
-import { experiences, experiencesIntro } from '../../config/experiences';
+import { experiences, experiencesIntro, outings } from '../../config/experiences';
 import { absoluteUrl, pathFor } from '../../config/site';
 import { breadcrumbSchema } from '../../lib/content';
 const crumbs = breadcrumbSchema([{ name: 'Home', url: absoluteUrl('/') }, { name: 'Esperienze e laboratori', url: absoluteUrl('/esperienze/') }]);
@@ -9,6 +9,7 @@ const list = { '@context': 'https://schema.org', '@type': 'ItemList', itemListEl
 ---
 <BaseLayout title="Laboratori di botanica a Roma | Esperienze Floriá" description="Incontri e laboratori di botanica a Roma per riconoscere alberi, arbusti e fiori attraverso l'osservazione diretta. Scopri le Esperienze Floriá." structuredData={[crumbs, list]}>
   <div class="wrap page-intro"><span class="eyebrow">ESPERIENZE FLORIÁ</span><h1>Laboratori di botanica a Roma: {experiencesIntro.title.replace('.', '')}</h1><p><strong>{experiencesIntro.lead}</strong></p>{experiencesIntro.paragraphs.map((t) => <p>{t}</p>)}</div>
-  <section class="wrap section" aria-label="Laboratori proposti"><div class="experience-grid">{experiences.map((x) => <article class="experience-card"><span class="experience-number" aria-hidden="true">{x.number}</span><h2><a href={pathFor(`/esperienze/${x.slug}/`)}>{x.title}</a></h2><p>{x.summary}</p><a class="card-link" href={pathFor(`/esperienze/${x.slug}/`)}>Scopri il laboratorio <span aria-hidden="true">↗</span></a></article>)}</div></section>
+  <section id="laboratori" class="wrap section" aria-labelledby="laboratori-title"><div class="section-heading"><span class="eyebrow">LABORATORI</span><h2 id="laboratori-title">Imparare facendo</h2></div><div class="experience-grid">{experiences.map((x) => <article class="experience-card"><span class="experience-number" aria-hidden="true">{x.number}</span><h3><a href={pathFor(`/esperienze/${x.slug}/`)}>{x.title}</a></h3><p>{x.summary}</p><a class="card-link" href={pathFor(`/esperienze/${x.slug}/`)}>Scopri il laboratorio <span aria-hidden="true">↗</span></a></article>)}</div></section>
+  <section id="esperienze" class="wrap section" aria-labelledby="esperienze-title"><div class="section-heading"><span class="eyebrow">ESPERIENZE</span><h2 id="esperienze-title">Passeggiate e visite</h2></div><div class="experience-grid">{outings.map((x) => <article class="experience-card" id={x.slug}><span class="experience-number" aria-hidden="true">{x.number}</span><h3>{x.title}</h3><p>{x.summary}</p><a class="card-link" href={pathFor("/contatti/")}>Chiedi informazioni <span aria-hidden="true">↗</span></a></article>)}</div></section>
   <section class="contact-band experience-banner"><div class="wrap contact-band-inner"><div><span class="eyebrow">SU MISURA</span><h2>Vuoi organizzare<br /><em>un evento?</em></h2></div><div><p>Incontri e laboratori si possono organizzare anche per gruppi, scuole e occasioni speciali. Scrivici per raccontarci cosa hai in mente.</p><Button href="/contatti/" variant="outline">Organizza un evento con noi</Button></div></div></section>
 </BaseLayout>

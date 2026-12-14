@@ -21,6 +21,11 @@ export const placeholders = {
 export const pathFor = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}${path}`;
 export const absoluteUrl = (path: string) => new URL(pathFor(path), site.url).href;
 export const catalogPdf = '/catalogo-floria.pdf';
+// Cataloghi: l'edizione 2025-2026 è quella attuale; per il 2027 caricare il PDF e impostare `file`.
+export const catalogs = [
+  { edition: '2025-2026', file: catalogPdf as string | null, download: 'Catalogo-Floria-2025-2026.pdf' },
+  { edition: '2027', file: null as string | null, download: 'Catalogo-Floria-2027.pdf' },
+];
 
 export const categories = {
   borse: 'Borse e accessori', grembiuli: 'Coltiva · Grembiuli', sacchetti: 'Fiorirà · Sacchetti dipinti',

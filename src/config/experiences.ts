@@ -55,3 +55,10 @@ export const experiences: Experience[] = [
     metaDescription: 'Laboratorio di botanica a Roma sulla struttura dei fiori: lenti, dissezione, confronto tra specie e riconoscimento delle principali famiglie botaniche. Esperienze Floriá.',
   },
 ];
+
+// Esperienze non laboratoriali: testi sintetici da confermare con Floriá (nessun dettaglio su date, luoghi o prezzi).
+export interface Outing { slug: string; number: string; title: string; summary: string; }
+export const outings: Outing[] = [
+  { slug: 'passeggiate', number: '03', title: 'Passeggiate', summary: 'Camminate lente tra alberi, arbusti e fiori spontanei, per imparare a riconoscere le piante lungo il percorso.' },
+  { slug: 'visite-su-richiesta', number: '04', title: 'Visite su richiesta', summary: 'Visite guidate pensate per gruppi, scuole e occasioni speciali, da concordare insieme.' },
+];

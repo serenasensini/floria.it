@@ -3,20 +3,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/EventCard.astro';
 import { pathFor } from '../../config/site';
-import Button from '../../components/Button.astro';
-import { experiences, experiencesIntro } from '../../config/experiences';
 const events = (await getCollection('events')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
-<BaseLayout title="Eventi, sfilate e laboratori a Roma | Floriá" description="Le foto degli eventi e delle sfilate Floriá, più laboratori di botanica e la possibilità di organizzare un evento su misura a Roma.">
-  <div class="wrap page-intro"><span class="eyebrow">INCONTRIAMOCI</span><h1>Eventi, sfilate e laboratori di botanica a Roma</h1><p>Il giardino diventa un luogo di incontro: momenti da vivere e storie da condividere.</p></div>
+<BaseLayout title="Eventi e sfilate a Roma | Floriá" description="Le sfilate Floriá: 24 ottobre 2025, 10 maggio 2026 e 24 ottobre 2026, con le fotografie degli appuntamenti.">
+  <div class="wrap page-intro"><span class="eyebrow">EVENTI E SFILATE</span><h1>Eventi e sfilate Floriá</h1><p>Appuntamenti in cui le creazioni Floriá sfilano e si incontrano dal vivo: momenti da vivere e storie da condividere.</p></div>
   <section class="wrap section event-grid" aria-label="Eventi e sfilate">{events.map((event, index) => <EventCard event={event} priority={index < 2} />)}</section>
-  <section class="contact-band experience-banner" aria-labelledby="experience-banner-title">
-    <div class="wrap contact-band-inner">
-      <div><span class="eyebrow">ESPERIENZE FLORIÁ</span><h2 id="experience-banner-title">Coltivare lo stupore,<br /><em>allenare lo sguardo.</em></h2></div>
-      <div><p><strong>{experiencesIntro.lead}</strong></p>{experiencesIntro.paragraphs.map((t) => <p>{t}</p>)}<Button href="/contatti/" variant="outline">Organizza un evento con noi</Button></div>
-    </div>
-  </section>
-  <section class="wrap section" aria-labelledby="experiences-title"><div class="section-heading"><span class="eyebrow">ESPERIENZE E LABORATORI</span><h2 id="experiences-title">Da vivere insieme</h2></div>
-    <div class="experience-grid">{experiences.map((x) => <article class="experience-card"><span class="experience-number" aria-hidden="true">{x.number}</span><h3><a href={pathFor(`/esperienze/${x.slug}/`)}>{x.title}</a></h3><p>{x.summary}</p><a class="card-link" href={pathFor(`/esperienze/${x.slug}/`)}>Scopri il laboratorio <span aria-hidden="true">↗</span></a></article>)}</div>
-  </section>
+  <div class="wrap events-aside"><p>Cerchi laboratori, passeggiate o visite? Li trovi nella pagina <a class="text-link" href={pathFor("/esperienze/")}>Esperienze e laboratori ↗</a></p></div>
 </BaseLayout>

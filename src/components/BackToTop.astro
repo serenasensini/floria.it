@@ -1,0 +1,21 @@
+<button class="back-to-top" type="button" aria-label="Torna all'inizio della pagina" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+</button>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.back-to-top');
+  if (button) {
+    const update = () => {
+      const show = window.scrollY > 600;
+      button.hidden = false;
+      button.classList.toggle('is-visible', show);
+      button.tabIndex = show ? 0 : -1;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    button.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      document.getElementById('contenuto')?.focus({ preventScroll: true });
+    });
+  }
+</script>

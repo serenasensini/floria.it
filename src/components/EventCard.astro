@@ -5,8 +5,9 @@ import { eventImageFor, eventUrl, eventDate } from '../lib/content';
 interface Props { event: CollectionEntry<'events'>; priority?: boolean; }
 const { event, priority = false } = Astro.props;
 const e = event.data;
+const cover = e.images[0];
 ---
-<article class="event-card">
-  <a class="event-image" href={eventUrl(event)}><Image src={eventImageFor(e.images[0].src)} alt={e.images[0].alt} widths={[400, 700]} sizes="(max-width: 700px) 90vw, 40vw" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" /></a>
-  <div class="event-info"><span class="eyebrow">{e.confirmed ? 'Evento' : 'Evento dimostrativo'} · {eventDate(e)}{e.location && ` · ${e.location}`}</span><h3><a href={eventUrl(event)}>{e.title}</a></h3><p>{e.description}</p><a class="card-link" href={eventUrl(event)}>Guarda le foto <span aria-hidden="true">↗</span></a></div>
+<article class:list={['event-card', !cover && 'event-card--text']}>
+  {cover && <a class="event-image" href={eventUrl(event)}><Image src={eventImageFor(cover.src)} alt={cover.alt} widths={[400, 700]} sizes="(max-width: 700px) 90vw, 40vw" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" /></a>}
+  <div class="event-info"><span class="eyebrow">{e.confirmed ? 'Sfilata' : 'Evento dimostrativo'} · {eventDate(e)}{e.location && ` · ${e.location}`}</span><h3><a href={eventUrl(event)}>{e.title}</a></h3><p>{e.description}</p>{cover ? <a class="card-link" href={eventUrl(event)}>Guarda le foto <span aria-hidden="true">↗</span></a> : <span class="event-soon">Fotografie in arrivo</span>}</div>
 </article>

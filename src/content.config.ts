@@ -18,7 +18,7 @@ const events = defineCollection({
   schema: z.object({
     id: z.string(), slug: z.string(), title: z.string(), date: z.coerce.date(),
     dateLabel: z.string().optional(), location: z.string().optional(), description: z.string(),
-    images: z.array(z.object({ src: z.string(), alt: z.string() })).min(1),
+    images: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     url: z.string().url().optional(), confirmed: z.boolean().default(false),
   }),
 });

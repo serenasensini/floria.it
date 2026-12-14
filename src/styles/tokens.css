@@ -22,5 +22,5 @@
   --font-display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --font-body: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --space-section: clamp(5rem, 9vw, 9rem);
-  --motion-gate: 1.4s;
+  --motion-gate: 2.8s;
 }

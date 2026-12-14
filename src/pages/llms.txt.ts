@@ -14,7 +14,7 @@ Le informazioni e gli acquisti saranno gestiti tramite contatto diretto via emai
 - Esperienze e laboratori: ${absoluteUrl('/esperienze/')}
 - Eventi e sfilate: ${absoluteUrl('/eventi/')}
 - Domande frequenti: ${absoluteUrl('/faq/')}
-- Catalogo PDF: ${absoluteUrl('/catalogo-floria.pdf')}
+- Catalogo 2025-2026 (PDF): ${absoluteUrl('/catalogo-floria.pdf')} (il catalogo 2027 è in arrivo)
 - Chi sono: ${absoluteUrl('/chi-sono/')}
 - Contatti: ${absoluteUrl('/contatti/')}
 - Privacy: ${absoluteUrl('/privacy/')}
