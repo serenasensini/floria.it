@@ -14,7 +14,7 @@ const sorted = [...products].filter((p) => !category || p.data.category === cate
   <div class="sort-links" aria-label="Ordina i prodotti"><span>Ordina:</span> <a href={pathFor("/collezione/ordine/data/")} data-order="data" aria-current={order === 'data' ? 'page' : undefined}>Più recenti</a> <a href={pathFor("/collezione/ordine/nome/")} data-order="nome" aria-current={order === 'nome' ? 'page' : undefined}>Nome</a></div>
 </div>
 <p class="collection-count" aria-live="polite">{sorted.length} {sorted.length === 1 ? 'creazione' : 'creazioni'}</p>
-<div class="product-grid collection-grid">{sorted.map((product, index) => <ProductCard product={product} priority={index < 3} />)}</div>
+<div class="product-grid collection-grid">{sorted.map((product, index) => <ProductCard product={product} priority={index < 3} headingLevel="h2" />)}</div>
 <script>
   const controls = document.querySelector<HTMLElement>('.collection-controls');
   const grid = document.querySelector<HTMLElement>('.collection-grid');

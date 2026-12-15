@@ -1,4 +1,4 @@
-<dialog class="garden-gate" open aria-labelledby="gate-title" aria-describedby="gate-description">
+<dialog class="garden-gate" open aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-description">
   <svg class="gate-vine gate-vine--l" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
   <svg class="gate-vine gate-vine--r" viewBox="0 0 120 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floria-vine" /></svg>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -78,23 +78,24 @@
     const automated = navigator.webdriver || /bot|crawl|spider|lighthouse|headless|google-inspectiontool/i.test(navigator.userAgent);
     // Il cancello è già aperto nell'HTML (nessun ritardo); lo chiudiamo solo dove non va mostrato.
     if (reduced.matches || automated) gate.close();
+    // Finché il cancello è aperto, il resto della pagina non è raggiungibile da tastiera né da screen reader.
+    const behind = document.querySelectorAll<HTMLElement>('.skip-link, .site-header, main, .site-footer, .back-to-top');
+    const setInert = (on: boolean) => behind.forEach((el) => { el.inert = on; });
+    if (gate.open) {
+      setInert(true);
+      gate.querySelector<HTMLElement>('[data-enter]')?.focus({ preventScroll: true });
+      gate.addEventListener('close', () => setInert(false));
+    }
     const close = (animate: boolean) => {
       if (animate && !reduced.matches) {
         gate.classList.add('is-opening');
         window.setTimeout(() => { gate.close(); gate.classList.remove('is-opening'); window.scrollTo(0, 0); }, 2900);
       } else { gate.close(); window.scrollTo(0, 0); }
     };
-    if (location.hash === '#rivedi-cancello') history.replaceState(null, '', location.pathname + location.search);
     // Si apre solo con il clic su «Entra nel giardino».
     gate.querySelector('[data-enter]')?.addEventListener('click', () => close(true));
     gate.querySelector('[data-skip]')?.addEventListener('click', () => close(false));
     gate.addEventListener('cancel', (event) => { event.preventDefault(); close(false); });
     gate.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(false); });
-    document.querySelectorAll<HTMLAnchorElement>('a[data-replay-gate]').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        if (reduced.matches) return;
-        event.preventDefault(); gate.show();
-      });
-    });
   }
 </script>

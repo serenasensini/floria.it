@@ -40,7 +40,7 @@ em { font-family: var(--font-display); font-style: italic; font-weight: 500; }
 .hero-copy > p { max-width: 28rem; font-size: 1.07rem; }
 .button-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.4rem; }
 .button { min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem; padding: .85rem 1.3rem; border: 1px solid var(--color-ink); font-size: 1.05rem; font-weight: 600; letter-spacing: .04em; text-decoration: none; transition: background .2s, color .2s; }
-.button--solid { background: var(--color-clay); border-color: var(--color-clay); color: var(--color-ink); }
+.button--solid { background: #D2926A; border-color: #D2926A; color: var(--color-ink); }
 .button--solid:hover { background: var(--color-flower); border-color: var(--color-flower); color: var(--color-ink); }
 .button--outline { background: transparent; color: var(--color-ink); }
 .button--outline:hover { background: var(--color-ink); color: var(--color-paper); }
@@ -67,8 +67,8 @@ em { font-family: var(--font-display); font-style: italic; font-weight: 500; }
 .image-label { position: absolute; left: .8rem; bottom: .8rem; padding: .25rem .6rem; background: var(--color-paper); color: var(--color-ink); font-size: 1.00rem; }
 .card-info { padding-top: 1.2rem; }
 .card-category { color: var(--color-brand-dark); }
-.card-info h3 { margin: .5rem 0; }
-.card-info h3 a, .event-info h3 a { text-decoration: none; }
+.card-info :is(h2, h3) { margin: .5rem 0; font-size: var(--card-title-size, 1.7rem); }
+.card-info :is(h2, h3) a, .event-info :is(h2, h3) a { text-decoration: none; }
 .card-info p, .event-info p { font-size: 1.05rem; }
 .story-band { background: var(--color-sage-deep); color: var(--color-on-green); text-align: center; overflow: hidden; }
 .story-band-inner { padding-block: var(--space-section); position: relative; }
@@ -78,7 +78,7 @@ em { font-family: var(--font-display); font-style: italic; font-weight: 500; }
 .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 .event-image img { width: 100%; aspect-ratio: 7 / 5; object-fit: cover; transition: transform .4s; }
 .event-info { padding: 1.5rem 0; }
-.event-info h3 { margin: .8rem 0; }
+.event-info :is(h2, h3) { margin: .8rem 0; font-size: var(--card-title-size, 1.7rem); }
 .event-info p { max-width: 36rem; }
 .contact-band { background: var(--color-accent); }
 .contact-band-inner { padding-block: 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
@@ -151,7 +151,7 @@ blockquote { margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--
   .wrap { width: min(100% - 2rem, 1320px); }
   .section-top { align-items: start; flex-direction: column; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
-  .product-card h3 { font-size: 1.35rem; }
+  .product-card :is(h2, h3) { --card-title-size: 1.35rem; font-size: 1.35rem; }
   .event-grid, .contact-page { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
@@ -209,7 +209,7 @@ blockquote { margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--
 /* ——— Tema Floriá: fasce verdi con tralci, come nei riferimenti ——— */
 .site-header, .hero-band, .story-band, .site-footer, .garden-gate { --focus: var(--color-gold); }
 :focus-visible { outline-color: var(--focus, var(--color-brand-dark)); box-shadow: none; }
-.site-header a:hover, .hero-band a:hover, .story-band a:hover, .mobile-nav nav a:hover { color: var(--color-gold); }
+.site-header a:hover, .hero-band a:hover, .story-band a:hover, .mobile-nav nav a:hover { color: var(--color-on-green); text-decoration: underline; text-underline-offset: .3em; }
 .site-header .brand-logo--dark { height: 4.4rem; }
 .hero-band { position: relative; overflow: hidden; background: var(--color-sage-deep); color: var(--color-on-green); border-bottom: 3px double var(--color-gold); }
 .hero-band .eyebrow-line { background: var(--color-gold); }
@@ -221,18 +221,18 @@ blockquote { margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--
 .band-vine--right { right: 0; transform: scaleX(-1); }
 .hero-band .hero { padding-inline: clamp(2.6rem, 11vw, 10rem); width: min(100%, 1500px); }
 .story-band-inner::before { border-color: var(--color-gold); }
-.story-band .text-link { color: var(--color-gold); }
+.story-band .text-link { color: var(--color-on-green); }
 .demo-note { border-left-color: var(--color-clay); }
 .contact-band .button--outline { border-color: var(--color-ink); }
 .site-footer .brand-logo--dark { height: 4.6rem; }
 
 /* ——— Cancello d'ingresso ——— */
-.garden-gate { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--color-on-green); text-align: center; background: radial-gradient(ellipse at 50% 55%, #7a9572 0%, #668262 55%, #5a7557 100%); transition: opacity .5s ease; }
+.garden-gate { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--color-on-green); text-align: center; background: radial-gradient(ellipse at 50% 55%, #5d7b5a 0%, #58745A 55%, #4F6B4C 100%); transition: opacity .5s ease; }
 .garden-gate[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; }
 /* Il cancello non è modale: senza il blocco, rotella e touch fanno scorrere la pagina dietro. */
 html:has(.garden-gate[open]) { overflow: hidden; }
 .garden-gate::backdrop { background: transparent; }
-.gate-vine { position: absolute; top: 0; height: 100%; width: clamp(48px, 8vw, 110px); color: var(--color-gold); opacity: .38; pointer-events: none; --vine-eye: #668262; }
+.gate-vine { position: absolute; top: 0; height: 100%; width: clamp(48px, 8vw, 110px); color: var(--color-gold); opacity: .38; pointer-events: none; --vine-eye: #58745A; }
 .gate-vine--l { left: 0; } .gate-vine--r { right: 0; transform: scaleX(-1); }
 .gate-head, .gate-foot { position: relative; z-index: 2; transition: opacity .3s; }
 .gate-bud { width: 46px; height: auto; color: var(--color-gold); }
