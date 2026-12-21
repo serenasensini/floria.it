@@ -6,7 +6,7 @@ import { readdir, mkdir } from 'node:fs/promises';
 import { join, extname, basename, resolve } from 'node:path';
 import sharp from 'sharp'; // già presente tra le dipendenze di Astro
 
-const source = resolve(process.argv[2] ?? 'assets/da_ordinare/prodotti floria/PP');
+const source = resolve(process.argv[2] ?? 'assets/prodotti floria/PP');
 const target = resolve('src/assets/products/foto');
 
 // Correzioni a nomi di file che non seguono lo schema (nome originale senza estensione, in minuscolo).
