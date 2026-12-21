@@ -11,7 +11,7 @@ const cover = variants[0]?.main ?? { src: productImageFor(p.images[0].src), alt:
 ---
 <article class="product-card" data-category={p.category} data-title={p.title} data-date={p.publishedAt.toISOString()}>
   <a class="card-image" href={productUrl(product)}>
-    <Image src={cover.src} alt={cover.alt} widths={[360, 540, 720]} sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 30vw" loading={priority ? 'eager' : 'lazy'} decoding="async" />
+    <Image quality={75} src={cover.src} alt={cover.alt} widths={[360, 540, 720]} sizes="(max-width: 900px) 45vw, 30vw" loading={priority ? 'eager' : 'lazy'} decoding="async" />
     {variants.length > 1 ? <span class="image-label">{variants.length} varianti</span> : !variants.length && <span class="image-label">Foto in arrivo</span>}
   </a>
   <div class="card-info"><span class="card-category">{categoryName(p.category)}</span><Heading><a href={productUrl(product)}>{p.title}</a></Heading><p>{p.shortDescription}</p>{p.price && <p class="card-price">{new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(p.price)}</p>}<a class="card-link" href={productUrl(product)}>Scopri la creazione <span aria-hidden="true">↗</span></a></div>

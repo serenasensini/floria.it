@@ -5,7 +5,7 @@ interface Props { variants: Variant[]; }
 const { variants } = Astro.props;
 const stageSizes = '(max-width: 800px) 90vw, 45vw';
 const fullUrls = new Map<unknown, string>();
-for (const variant of variants) for (const shot of [variant.main, ...variant.details]) fullUrls.set(shot, (await getImage({ src: shot.src, width: 1600, format: 'webp' })).src);
+for (const variant of variants) for (const shot of [variant.main, ...variant.details]) fullUrls.set(shot, (await getImage({ src: shot.src, width: 1600, format: 'webp', quality: 75 })).src);
 const orient = (v: { width: number; height: number }) => (v.width > v.height ? 'landscape' : 'portrait');
 ---
 <div class="viewer" data-viewer>
@@ -14,10 +14,10 @@ const orient = (v: { width: number; height: number }) => (v.width > v.height ? '
       const shots = [variant.main, ...variant.details];
       return (
         <div class="viewer-panel" data-variant={variant.code ?? 'insieme'} data-label={variant.label} hidden={v > 0}>
-          {shots.map((shot, s) => <Image class="viewer-shot" tabindex="0" role="button" data-full={fullUrls.get(shot)} data-orient={orient(shot.src)} src={shot.src} alt={shot.alt} widths={[600, 900, 1200]} sizes={stageSizes} loading={v === 0 && s === 0 ? 'eager' : 'lazy'} fetchpriority={v === 0 && s === 0 ? 'high' : undefined} decoding="async" hidden={s > 0} />)}
+          {shots.map((shot, s) => <Image quality={75} class="viewer-shot" tabindex="0" role="button" data-full={fullUrls.get(shot)} data-orient={orient(shot.src)} src={shot.src} alt={shot.alt} widths={[600, 900, 1200]} sizes={stageSizes} loading={v === 0 && s === 0 ? 'eager' : 'lazy'} fetchpriority={v === 0 && s === 0 ? 'high' : undefined} decoding="async" hidden={s > 0} />)}
           {shots.length > 1 && (
             <div class="viewer-details" role="group" aria-label={`Foto di ${variant.label}`}>
-              {shots.map((shot, s) => <button type="button" class="detail-thumb" aria-pressed={s === 0 ? 'true' : 'false'} aria-label={s === 0 ? 'Foto intera' : `Dettaglio ${s}`} data-shot={s}><Image src={shot.src} alt="" widths={[96, 192]} sizes="48px" loading="lazy" decoding="async" /><span>{s === 0 ? 'Intera' : s === 1 && shots.length === 2 ? 'Dettaglio' : `Dettaglio ${s}`}</span></button>)}
+              {shots.map((shot, s) => <button type="button" class="detail-thumb" aria-pressed={s === 0 ? 'true' : 'false'} aria-label={s === 0 ? 'Foto intera' : `Dettaglio ${s}`} data-shot={s}><Image quality={75} src={shot.src} alt="" widths={[96, 192]} sizes="48px" loading="lazy" decoding="async" /><span>{s === 0 ? 'Intera' : s === 1 && shots.length === 2 ? 'Dettaglio' : `Dettaglio ${s}`}</span></button>)}
             </div>
           )}
         </div>
@@ -32,7 +32,7 @@ const orient = (v: { width: number; height: number }) => (v.width > v.height ? '
   {variants.length > 1 && (
     <ul class="viewer-thumbs" role="list" aria-label="Varianti">
       {variants.map((variant, v) => (
-        <li><button type="button" class="variant-thumb" aria-pressed={v === 0 ? 'true' : 'false'} data-variant={variant.code ?? 'insieme'} aria-label={variant.code ? `Variante ${variant.code}` : variant.label}><Image src={variant.main.src} alt="" widths={[120, 240]} sizes="96px" loading="lazy" decoding="async" /><span class="variant-code">{variant.code ?? 'Insieme'}</span></button></li>
+        <li><button type="button" class="variant-thumb" aria-pressed={v === 0 ? 'true' : 'false'} data-variant={variant.code ?? 'insieme'} aria-label={variant.code ? `Variante ${variant.code}` : variant.label}><Image quality={75} src={variant.main.src} alt="" widths={[120, 240]} sizes="96px" loading="lazy" decoding="async" /><span class="variant-code">{variant.code ?? 'Insieme'}</span></button></li>
       ))}
     </ul>
   )}
