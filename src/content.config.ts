@@ -5,6 +5,7 @@ const products = defineCollection({
   loader: file('src/content/products.json'),
   schema: z.object({
     id: z.string(), slug: z.string(), title: z.string(),
+    code: z.string().regex(/^[A-Z0-9-]+$/), photoModels: z.array(z.string()).optional(),
     category: z.enum(['borse', 'grembiuli', 'sacchetti']),
     shortDescription: z.string(), description: z.string().optional(), materials: z.string().optional(),
     dimensions: z.string().optional(), care: z.string().optional(), availability: z.string(),

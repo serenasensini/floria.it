@@ -5,7 +5,7 @@ export const GET: APIRoute = () => new Response(`# Floriá (Floria)
 
 Floriá è un brand artigianale ispirato al giardino e all'orto botanico. L'artigiana, Flavia Caló, botanica all'Orto Botanico di Roma, crea borse, accessori, grembiuli e sacchetti dipinti a mano.
 
-I recapiti devono ancora essere comunicati e le fotografie dei prodotti sono in arrivo.
+Ogni modello ha più varianti, ciascuna con un proprio codice prodotto (ad esempio TOTE-07) da citare nelle richieste.
 
 Le informazioni e gli acquisti saranno gestiti tramite contatto diretto via email o WhatsApp quando i recapiti saranno disponibili. Il sito non è un negozio online.
 

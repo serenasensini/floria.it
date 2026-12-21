@@ -1,0 +1,85 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Variant } from '../lib/photos';
+interface Props { variants: Variant[]; }
+const { variants } = Astro.props;
+const stageSizes = '(max-width: 800px) 90vw, 45vw';
+const fullUrls = new Map<unknown, string>();
+for (const variant of variants) for (const shot of [variant.main, ...variant.details]) fullUrls.set(shot, (await getImage({ src: shot.src, width: 1600, format: 'webp' })).src);
+const orient = (v: { width: number; height: number }) => (v.width > v.height ? 'landscape' : 'portrait');
+---
+<div class="viewer" data-viewer>
+  <div class="viewer-stage">
+    {variants.map((variant, v) => {
+      const shots = [variant.main, ...variant.details];
+      return (
+        <div class="viewer-panel" data-variant={variant.code ?? 'insieme'} data-label={variant.label} hidden={v > 0}>
+          {shots.map((shot, s) => <Image class="viewer-shot" tabindex="0" role="button" data-full={fullUrls.get(shot)} data-orient={orient(shot.src)} src={shot.src} alt={shot.alt} widths={[600, 900, 1200]} sizes={stageSizes} loading={v === 0 && s === 0 ? 'eager' : 'lazy'} fetchpriority={v === 0 && s === 0 ? 'high' : undefined} decoding="async" hidden={s > 0} />)}
+          {shots.length > 1 && (
+            <div class="viewer-details" role="group" aria-label={`Foto di ${variant.label}`}>
+              {shots.map((shot, s) => <button type="button" class="detail-thumb" aria-pressed={s === 0 ? 'true' : 'false'} aria-label={s === 0 ? 'Foto intera' : `Dettaglio ${s}`} data-shot={s}><Image src={shot.src} alt="" widths={[96, 192]} sizes="48px" loading="lazy" decoding="async" /><span>{s === 0 ? 'Intera' : s === 1 && shots.length === 2 ? 'Dettaglio' : `Dettaglio ${s}`}</span></button>)}
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+  <dialog class="lightbox" aria-label="Foto ingrandita">
+    <button class="lightbox-close" type="button" aria-label="Chiudi immagine">×</button>
+    <img alt="" />
+    <div class="lightbox-controls"><button type="button" data-prev>← Precedente</button><button type="button" data-next>Successiva →</button></div>
+  </dialog>
+  {variants.length > 1 && (
+    <ul class="viewer-thumbs" role="list" aria-label="Varianti">
+      {variants.map((variant, v) => (
+        <li><button type="button" class="variant-thumb" aria-pressed={v === 0 ? 'true' : 'false'} data-variant={variant.code ?? 'insieme'} aria-label={variant.code ? `Variante ${variant.code}` : variant.label}><Image src={variant.main.src} alt="" widths={[120, 240]} sizes="96px" loading="lazy" decoding="async" /><span class="variant-code">{variant.code ?? 'Insieme'}</span></button></li>
+      ))}
+    </ul>
+  )}
+</div>
+<script>
+  const viewer = document.querySelector<HTMLElement>('[data-viewer]');
+  if (viewer) {
+    const panels = Array.from(viewer.querySelectorAll<HTMLElement>('.viewer-panel'));
+    const thumbs = Array.from(viewer.querySelectorAll<HTMLButtonElement>('.variant-thumb'));
+    const select = (code: string, updateHash = true) => {
+      const panel = panels.find((p) => p.dataset.variant === code);
+      if (!panel) return;
+      panels.forEach((p) => { p.hidden = p !== panel; });
+      thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.variant === code)));
+      thumbs.find((t) => t.dataset.variant === code)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (updateHash) history.replaceState(null, '', code === 'insieme' ? location.pathname + location.search : `#${code}`);
+      viewer.dispatchEvent(new CustomEvent('variantchange', { bubbles: true, detail: { code: code === 'insieme' ? null : code, label: panel.dataset.label } }));
+    };
+    thumbs.forEach((t) => t.addEventListener('click', () => select(t.dataset.variant!)));
+    viewer.querySelectorAll<HTMLButtonElement>('.detail-thumb').forEach((btn) => btn.addEventListener('click', () => {
+      const panel = btn.closest<HTMLElement>('.viewer-panel')!;
+      const index = Number(btn.dataset.shot);
+      panel.querySelectorAll<HTMLElement>('.viewer-shot').forEach((img, i) => { img.hidden = i !== index; });
+      panel.querySelectorAll('.detail-thumb').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    }));
+    const dialog = viewer.querySelector<HTMLDialogElement>('dialog')!;
+    const big = dialog.querySelector('img')!;
+    let shots: HTMLImageElement[] = [];
+    let current = 0;
+    const show = (i: number) => { current = (i + shots.length) % shots.length; big.src = shots[current].dataset.full!; big.alt = shots[current].alt; };
+    const open = (img: HTMLImageElement) => {
+      shots = Array.from(img.closest('.viewer-panel')!.querySelectorAll<HTMLImageElement>('.viewer-shot'));
+      dialog.classList.toggle('single', shots.length < 2);
+      show(shots.indexOf(img)); dialog.showModal();
+    };
+    viewer.querySelectorAll<HTMLImageElement>('.viewer-shot').forEach((img) => {
+      img.addEventListener('click', () => open(img));
+      img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
+    });
+    dialog.querySelector('[data-prev]')!.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('[data-next]')!.addEventListener('click', () => show(current + 1));
+    dialog.querySelector('.lightbox-close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => { if (shots.length > 1 && e.key === 'ArrowLeft') show(current - 1); if (shots.length > 1 && e.key === 'ArrowRight') show(current + 1); });
+    // Link diretto a una variante: /collezione/borse/tote/#TOTE-07
+    const fromHash = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+    if (fromHash && panels.some((p) => p.dataset.variant === fromHash)) select(fromHash, false);
+    else select(panels[0].dataset.variant!, false);
+  }
+</script>

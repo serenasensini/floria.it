@@ -13,6 +13,6 @@ const crumbs = breadcrumbSchema([{ name: 'Home', url: absoluteUrl('/') }, { name
 const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: info.h1, description: info.metaDescription, mainEntity: { '@type': 'ItemList', itemListElement: inCategory.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.data.title, url: new URL(productUrl(p), Astro.site ?? 'https://floria.it').href })) } };
 ---
 <BaseLayout title={info.metaTitle} description={info.metaDescription} structuredData={[crumbs, list]}>
-  <div class="wrap page-intro category-intro"><span class="eyebrow">COLLEZIONE / {categories[category]}</span><h1>{info.h1}</h1><p class="tagline">{info.tagline}</p>{info.intro.map((t) => <p>{t}</p>)}<p><a class="text-link" href={pathFor("/faq/")}>Domande frequenti ↗</a> · <a class="text-link" href={pathFor(catalogPdf)} download="Catalogo-Floria.pdf">Scarica il catalogo (PDF) ↓</a></p><p class="demo-note">Le fotografie dei prodotti sono in arrivo.</p></div>
+  <div class="wrap page-intro category-intro"><span class="eyebrow">COLLEZIONE / {categories[category]}</span><h1>{info.h1}</h1><p class="tagline">{info.tagline}</p>{info.intro.map((t) => <p>{t}</p>)}<p><a class="text-link" href={pathFor("/faq/")}>Domande frequenti ↗</a> · <a class="text-link" href={pathFor(catalogPdf)} download="Catalogo-Floria.pdf">Scarica il catalogo (PDF) ↓</a></p></div>
   <section class="wrap collection-section" aria-label="Catalogo delle creazioni"><Collection products={products} category={category} /></section>
 </BaseLayout>

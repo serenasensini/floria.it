@@ -47,6 +47,21 @@ Gli eventi hanno data, luogo, descrizione, immagini, link opzionale e `confirmed
 
 Per aggiungere fotografie locali, metterle nelle rispettive cartelle `src/assets/products/` o `src/assets/events/`, importarle in `src/lib/content.ts` e associare una chiave nel relativo oggetto. Usare la chiave e un testo alternativo descrittivo in `images` nei file JSON. La galleria accetta più immagini. Astro genera immagini responsive WebP; le illustrazioni `placeholder.svg` e i relativi PNG sono provvisorie. Sostituire anche il ritratto e l'illustrazione della home. Le pagine editoriali sono in `src/pages/`.
 
+## Foto dei prodotti e codici prodotto
+
+Le foto dei prodotti si associano da sole alle schede in base al nome del file, con lo schema `[tipo] modello [nome modello] [numero] [dettaglio [numero]]`:
+
+| File | Significato | Codice |
+| --- | --- | --- |
+| `borsa modello campo.jpg` | foto principale, variante 1 | `CAMPO-01` |
+| `borsa modello campo 2.jpg` | variante 2 | `CAMPO-02` |
+| `borsa modello campo 2 dettaglio.jpg` | dettaglio della variante 2 (altri: `2 dettaglio 2`, `2 dettaglio 3`) | `CAMPO-02` |
+| `modello tote varianti.jpg` | foto d'insieme con tutte le varianti | nessuno |
+
+«Tipo» e «modello» sono facoltativi. Il codice è il `code` del prodotto in `products.json` più il numero a due cifre. Il nome del modello deve coincidere con lo slug del prodotto o con uno dei `photoModels`; un nome sbagliato o una foto di dettaglio senza la sua foto principale fanno fallire la build con un messaggio chiaro.
+
+Per aggiungere foto: `npm run foto -- "cartella/con/le/foto"` le rinomina in formato web e le riduce (lato lungo 1600 px) dentro `src/assets/products/foto/`, poi il sito le inserisce in scheda, con le anteprime a destra e il codice in evidenza. Il link `/collezione/borse/tote/#TOTE-07` apre direttamente quella variante. Per un nuovo modello basta aggiungerlo a `products.json` (con `code`) e dare alle foto il suo nome.
+
 ## Logo, favicon e immagine social
 
 Il wordmark provvisorio è isolato in `src/components/BrandLogo.astro`, con varianti per fondi chiari e scuri. Aggiungere i file ufficiali in `src/assets/brand/` e sostituire il contenuto del componente mantenendone l'ingombro. Sostituire `public/favicon.svg` ed eventualmente rimuovere o aggiornare la vecchia `public/favicon.ico`. Per l'immagine Open Graph, importare un'immagine locale in `BaseLayout.astro` e usare `getImage` (1200 × 630 consigliato). Vedi anche `src/assets/brand/README.md` e `docs/design-direction.md`.

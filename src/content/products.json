@@ -6,6 +6,8 @@
   "category": "borse",
   "shortDescription": "Dalla linea Borse e accessori.",
   "availability": "Disponibile su richiesta",
+  "code": "TOTE",
+  "price": 32,
   "images": [
    {
     "src": "borsa",
@@ -22,6 +24,8 @@
   "category": "borse",
   "shortDescription": "Dalla linea Borse e accessori.",
   "availability": "Disponibile su richiesta",
+  "code": "GEMMA",
+  "price": 50,
   "images": [
    {
     "src": "borsa",
@@ -38,6 +42,8 @@
   "category": "borse",
   "shortDescription": "Dalla linea Borse e accessori.",
   "availability": "Disponibile su richiesta",
+  "code": "BAMBOO",
+  "price": 95,
   "images": [
    {
     "src": "borsa",
@@ -54,6 +60,8 @@
   "category": "borse",
   "shortDescription": "Dalla linea Borse e accessori.",
   "availability": "Disponibile su richiesta",
+  "code": "CORK",
+  "price": 85,
   "images": [
    {
     "src": "borsa",
@@ -78,6 +86,7 @@
    "A righe"
   ],
   "price": 60,
+  "code": "CAMPO",
   "images": [
    {
     "src": "borsa",
@@ -96,6 +105,7 @@
   "description": "La borsa trasformabile che si apre completamente come un tappetino portaoggetti e si richiude a sacco.",
   "availability": "Disponibile su richiesta",
   "price": 40,
+  "code": "SFERA",
   "images": [
    {
     "src": "borsa",
@@ -114,6 +124,7 @@
   "description": "La borsa trasformabile in grembiule. Pratica, leggera, pensata per il giardino e il tempo libero.",
   "availability": "Disponibile su richiesta",
   "price": 25,
+  "code": "NOMADE",
   "images": [
    {
     "src": "borsa",
@@ -132,6 +143,7 @@
   "description": "La borsa con tre grandi tasche esterne e interno realizzato recuperando la plastica di teli e di sacchi di sementi, terriccio, etc.. Tessuti e fantasie abbinati con creatività.",
   "availability": "Disponibile su richiesta",
   "price": 80,
+  "code": "GIARDINETTA",
   "images": [
    {
     "src": "borsa",
@@ -154,6 +166,8 @@
    "Scozzese rosso-verde",
    "Avana-grigio"
   ],
+  "price": 38,
+  "code": "BRINA",
   "images": [
    {
     "src": "borsa",
@@ -172,6 +186,7 @@
   "description": "Piccola, colorata, versatile. Una pratica pochette con cerniere colorate, pensata per custodire piccoli attrezzi da giardinaggio, bustine di semi, occhiali, fazzoletti e tutti quei piccoli oggetti che vogliamo avere sempre a portata di mano. Un accessorio allegro e funzionale, da portare in borsa, in giardino o in viaggio, adatto a grandi e piccoli.",
   "availability": "Disponibile su richiesta",
   "price": 22,
+  "code": "LAMPO",
   "images": [
    {
     "src": "borsa",
@@ -190,6 +205,7 @@
   "description": "Uno zaino pratico e versatile, pensato per accompagnare le passeggiate nella natura, le giornate in giardino e i piccoli viaggi quotidiani. Informale e funzionale, unisce la creatività degli abbinamenti tessili al piacere di muoversi con le mani libere.",
   "availability": "Disponibile su richiesta",
   "price": 45,
+  "code": "SENTIERO",
   "images": [
    {
     "src": "borsa",
@@ -207,6 +223,8 @@
   "shortDescription": "Un borsello dal carattere sportivo e contemporaneo.",
   "description": "Un borsello dal carattere sportivo e contemporaneo, pensato per custodire telefono, chiavi, portafoglio e piccoli oggetti personali. Realizzato in tessuti dalle diverse consistenze, anche in denim con dettagli a contrasto, è un accessorio pratico e informale, ideale in città, in viaggio e nel tempo libero.",
   "availability": "Disponibile su richiesta",
+  "code": "CARGO",
+  "price": 40,
   "images": [
    {
     "src": "borsa",
@@ -224,6 +242,11 @@
   "shortDescription": "Grembiule unisex con tasche per attrezzi, semi e piccoli accessori.",
   "description": "Pratico e versatile, dotato di tasche per tenere a portata di mano attrezzi, semi e piccoli accessori. Pensato per il giardinaggio, il floral design e le attività creative, coniuga funzionalità, protezione e originalità. Unisex.",
   "availability": "Disponibile su richiesta",
+  "code": "LUNGO",
+  "photoModels": [
+   "lungo"
+  ],
+  "price": 45,
   "images": [
    {
     "src": "grembiule",
@@ -234,6 +257,28 @@
   "publishedAt": "2026-06-18"
  },
  {
+  "id": "p17",
+  "slug": "coltiva-lungo-patches",
+  "title": "Coltiva Lungo con patches",
+  "category": "grembiuli",
+  "code": "LUNGO-PATCHES",
+  "photoModels": [
+   "lungo con patches"
+  ],
+  "shortDescription": "Coltiva Lungo con le patches da applicare con il velcro.",
+  "description": "Il grembiule Coltiva Lungo con le patches: toppine da applicare con il velcro per personalizzarlo. Unisex.",
+  "availability": "Disponibile su richiesta",
+  "price": 35,
+  "images": [
+   {
+    "src": "grembiule",
+    "alt": "Foto di Coltiva Lungo con patches in arrivo"
+   }
+  ],
+  "featured": false,
+  "publishedAt": "2026-06-14"
+ },
+ {
   "id": "p14",
   "slug": "coltiva-corto",
   "title": "Coltiva Corto",
@@ -241,6 +286,11 @@
   "shortDescription": "Grembiule unisex leggero e funzionale, con comode tasche.",
   "description": "Leggero e funzionale, con comode tasche portaoggetti. Lascia ampia libertà di movimento ed è ideale per il giardinaggio, le composizioni floreali e i piccoli lavori manuali. Unisex.",
   "availability": "Disponibile su richiesta",
+  "code": "CORTO",
+  "photoModels": [
+   "corto"
+  ],
+  "price": 35,
   "images": [
    {
     "src": "grembiule",
@@ -258,6 +308,12 @@
   "shortDescription": "Grembiule per bambini, colorato e divertente.",
   "description": "Colorato e divertente, con pratiche tasche per custodire piccoli attrezzi, semi e preziosi tesori raccolti in natura. Pensato per seminare, piantare, esplorare e coltivare la curiosità fin da piccoli. Per bambini.",
   "availability": "Disponibile su richiesta",
+  "code": "JUNIOR",
+  "photoModels": [
+   "bambino",
+   "junior"
+  ],
+  "price": 25,
   "images": [
    {
     "src": "grembiule",
@@ -275,6 +331,11 @@
   "shortDescription": "Sacchetti in tessuti antichi dipinti a mano con bulbi.",
   "description": "Sacchetti realizzati recuperando tessuti antichi e dipinti a mano, pensati per custodire bulbi, semi o piccoli kit di semina. Ogni sacchetto è unico e racconta una storia: quella di un tessuto che ritrova una nuova vita e di una pianta che deve ancora nascere. Un piccolo dono per coltivare passioni, condividere la bellezza della natura e riscoprire il piacere dell'attesa.",
   "availability": "Disponibile su richiesta",
+  "code": "FIORIRA",
+  "photoModels": [
+   "fiorira"
+  ],
+  "price": 22,
   "images": [
    {
     "src": "sacchetto",

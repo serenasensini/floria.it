@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "foto": "node scripts/importa-foto.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",

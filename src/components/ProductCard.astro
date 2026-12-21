@@ -2,14 +2,17 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { productImageFor, productUrl, categoryName } from '../lib/content';
+import { productGallery } from '../lib/photos';
 interface Props { product: CollectionEntry<'products'>; priority?: boolean; headingLevel?: 'h2' | 'h3'; }
 const { product, priority = false, headingLevel: Heading = 'h3' } = Astro.props;
 const p = product.data;
+const { variants } = productGallery(product);
+const cover = variants[0]?.main ?? { src: productImageFor(p.images[0].src), alt: p.images[0].alt };
 ---
 <article class="product-card" data-category={p.category} data-title={p.title} data-date={p.publishedAt.toISOString()}>
   <a class="card-image" href={productUrl(product)}>
-    <Image src={productImageFor(p.images[0].src)} alt={p.images[0].alt} widths={[360, 540, 720]} sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 30vw" loading={priority ? 'eager' : 'lazy'} decoding="async" />
-    <span class="image-label">Foto in arrivo</span>
+    <Image src={cover.src} alt={cover.alt} widths={[360, 540, 720]} sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 30vw" loading={priority ? 'eager' : 'lazy'} decoding="async" />
+    {variants.length > 1 ? <span class="image-label">{variants.length} varianti</span> : !variants.length && <span class="image-label">Foto in arrivo</span>}
   </a>
   <div class="card-info"><span class="card-category">{categoryName(p.category)}</span><Heading><a href={productUrl(product)}>{p.title}</a></Heading><p>{p.shortDescription}</p>{p.price && <p class="card-price">{new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(p.price)}</p>}<a class="card-link" href={productUrl(product)}>Scopri la creazione <span aria-hidden="true">↗</span></a></div>
 </article>
