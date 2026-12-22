@@ -12,15 +12,12 @@ const target = resolve('src/assets/products/foto');
 // Correzioni a nomi di file che non seguono lo schema (nome originale senza estensione, in minuscolo).
 // Quando si aggiungono nuove foto di solito non serve toccare nulla: basta nominarle bene.
 const rename = {
-  'grembiule modello 3': 'grembiule modello corto 3',
-  'grembiule modello coltiva lungo': 'grembiule modello lungo 6',
   'modello nomane dettaglio': 'modello nomade dettaglio',
   // Giardinetta: «dettaglio N» non indicava la variante; assegnate guardando le foto.
   'modello giardinetta dettaglio': 'modello giardinetta 1 dettaglio',
   'modello giardinetta dettaglio 2': 'modello giardinetta 1 dettaglio 2',
   'modello giardinetta dettaglio 3': 'modello giardinetta 1 dettaglio 3',
   'modello giardinetta dettaglio 4': 'modello giardinetta 3 dettaglio',
-  'modello giardinetta dettaglio 5': 'modello giardinetta 5 dettaglio',
   'modello giardinetta dettaglio 6': 'modello giardinetta 2 dettaglio',
 };
 

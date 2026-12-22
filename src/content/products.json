@@ -258,21 +258,21 @@
  },
  {
   "id": "p17",
-  "slug": "coltiva-lungo-patches",
-  "title": "Coltiva Lungo con patches",
+  "slug": "coltiva-junior-patches",
+  "title": "Coltiva Junior con patches",
   "category": "grembiuli",
-  "code": "LUNGO-PATCHES",
+  "code": "JUNIOR-PATCHES",
   "photoModels": [
-   "lungo con patches"
+   "junior con patches"
   ],
-  "shortDescription": "Coltiva Lungo con le patches da applicare con il velcro.",
-  "description": "Il grembiule Coltiva Lungo con le patches: toppine da applicare con il velcro per personalizzarlo. Unisex.",
+  "shortDescription": "Il grembiule per bambini con le patches da applicare con il velcro (prototipo).",
+  "description": "Il grembiule Coltiva Junior pensato per i bambini, che si vende con le patches: toppine da applicare con il velcro per personalizzarlo. Le foto mostrano diverse combinazioni di patch, non modelli diversi. Al momento è un prototipo, in fase di sviluppo. Per bambini.",
   "availability": "Disponibile su richiesta",
   "price": 35,
   "images": [
    {
     "src": "grembiule",
-    "alt": "Foto di Coltiva Lungo con patches in arrivo"
+    "alt": "Foto di Coltiva Junior con patches in arrivo"
    }
   ],
   "featured": false,
