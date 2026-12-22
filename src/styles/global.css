@@ -141,10 +141,10 @@ em { font-family: var(--font-display); font-style: italic; font-weight: 500; }
 .portrait-frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 45% 45% 0 0; }
 .editorial-copy h2 { margin-top: 1rem; }
 blockquote { margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--color-brand-dark); font: italic 1.5rem var(--font-display); }
-.contact-page { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-top: 3rem; }
-.contact-card { background: var(--color-glass); padding: clamp(2rem, 4vw, 4rem); }
-.contact-card h2 { font-size: 2.5rem; margin: 1rem 0; }
-.contact-icon { display: block; font-size: 2rem; margin-bottom: 2rem; }
+.contact-page { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-top: 3rem; align-items: start; }
+.contact-card { background: var(--color-glass); padding: clamp(1.25rem, 2.5vw, 2rem); }
+.contact-card h2 { font-size: 2rem; margin: .5rem 0; }
+.contact-icon { display: block; font-size: 2rem; margin-bottom: .75rem; }
 .contact-end { padding-block: 2rem var(--space-section); }
 .prose { max-width: 850px; padding-bottom: var(--space-section); }
 .prose h2 { font-size: 2rem; margin-top: 3rem; }
