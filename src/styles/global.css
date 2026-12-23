@@ -185,6 +185,14 @@ blockquote { margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--
 }
 
 /* Floriá: contenuti reali */
+.backstage { padding-bottom: var(--space-section); }
+.backstage-intro { max-width: 46rem; margin-bottom: 3rem; }
+.backstage-intro h2 { margin: 1rem 0 1.5rem; }
+.backstage-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.backstage-grid figure { margin: 0; }
+.backstage-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.backstage-grid figcaption { margin-top: .8rem; font-size: 1.05rem; line-height: 1.4; }
+@media (max-width: 800px) { .backstage-grid { grid-template-columns: 1fr; } }
 .concept-copy { max-width: 44rem; margin: 0 auto; }
 .concept-copy p { margin: 0 auto 1.25rem; max-width: none; }
 .card-price { font-weight: 700; color: var(--color-brand-dark); }
